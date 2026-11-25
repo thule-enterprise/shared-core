@@ -1,0 +1,10 @@
+shared_core/
+├── lib/
+│   ├── contracts/         # Interfacce (ProductProcessor, SearchProvider)
+│   ├── services/          # Logica agnostica (OCR, Barcode, Gemini)
+│   │   ├── ocr_service.dart
+│   │   ├── barcode_service.dart
+│   │   └── vision_service.dart
+│   ├── models/            # Classi dati comuni (Result, Error)
+│   └── config/            # API Keys e costanti globali
+└── pubspec.yaml

@@ -1,0 +1,29 @@
+{
+  "lang": "en",
+  "global_sanitizer": {
+    "replacements": {},
+    "patterns": [
+      {
+        "find": "\\b[a-zA-Z]?made\\b",
+        "replace": "Made",
+        "caseSensitive": false,
+        "description": "Remove single-character OCR noise attached as prefix to 'Made' (e.g., IMade -> Made)"
+      },
+      {
+        "find": "\\b[A-Z]*WASHER\\s+SAFE\\b",
+        "replace": "DISHWASHER SAFE",
+        "caseSensitive": false
+      },
+      {
+        "find": "\\b(FOR\\s+)?FOOD\\s+CONTACT\\b",
+        "replace": "FOOD CONTACT",
+        "caseSensitive": false
+      },
+      {
+        "find": "\\bMICROWAVE\\s+SAFE\\b",
+        "replace": "MICROWAVE SAFE",
+        "caseSensitive": false
+      }
+    ]
+  }
+}

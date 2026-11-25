@@ -1,0 +1,22 @@
+{
+  "lang": "de",
+  "global_sanitizer": {
+    "replacements": {
+      "DAVARIA": "Bavaria"
+    },
+    "patterns": [
+      {
+        "find": "\\bdavaria\\b",
+        "replace": "Bavaria",
+        "caseSensitive": false,
+        "description": "Fix OCR misreading that scans initial 'B' as 'D' in Bavaria brand name"
+      },
+      {
+        "find": "\\bmade\\s+in\\s+germany\\b",
+        "replace": "Made in Germany",
+        "caseSensitive": false,
+        "description": "Normalize standard German manufacturing origin mark"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "global_sanitizer": {
+    "replacements": {
+      "\u00B5g": "mcg",
+      "\u00B5": "mcg",
+      "ug": "mcg",
+      "UG": "mcg",
+      "u8": "mcg",
+      "m9": "mg",
+      "mq": "mg",
+      "\u2113": "l",
+      "℃": "°C",
+      "º": "°",
+      "uS/cm": "mcs/cm",
+      "!": "i",
+      " (VE)": " VE"
+    },
+    "patterns": [
+      {
+        "find": "(\\d)n(\\d)",
+        "replace": "$1,$2",
+        "description": "Correzione separatore decimale OCR"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+*~
+*.bak
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+*:Zone.Identifier
+**/out/
+**/CMakeFiles/
+CMakeCache.txt
+build.ninja
+cmake_install.cmake
+
+# IDE / Editors
+*.iml
+*.ipr
+*.iws
+.idea/
+*.kate-swp
+
+# Flutter / Dart / Pub
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Generated files (se usi json_serializable / build_runner)
+*.g.dart
+
+# Windows / C++ plugin build artifacts
+**/windows/flutter/ephemeral/
+**/x64/
+**/Debug/
+**/Release/
+*.obj
+*.dll
+*.exp
+*.lib
+*.pdb
+
+# Local secrets / env
+.env
+*.local

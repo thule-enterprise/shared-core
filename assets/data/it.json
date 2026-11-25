@@ -1,0 +1,126 @@
+{
+  "lang": "it",
+  "global_sanitizer": {
+    "replacements": {
+      "qea": "qua",
+      "Mauiitius": "Mauritius",
+      "s,pz": "S.p.a.",
+      "qualitài": "qualità",
+      "lemigiiori": "le migliori",
+      "MAJANLIT": "MAJANI.IT"
+    },
+    "patterns": [
+      {
+        "find": "[®™©·•]",
+        "replace": "",
+        "description": "Rimozione globale di simboli di registro, trademark e punti mediani di elenchi"
+      },
+      {
+        "find": "(\\d)n(\\d)",
+        "replace": "$1,$2",
+        "description": "Correzione separatore decimale OCR"
+      },
+      {
+        "find": "\\bremino\\b",
+        "replace": "cremino",
+        "caseSensitive": false,
+        "description": "Ricostruisce la troncatura dell'incarto del cioccolatino"
+      },
+      {
+        "find": "majjani",
+        "replace": "majani",
+        "caseSensitive": false,
+        "description": "Corregge la doppia 'J' occasionale nei log di lettura del brand"
+      },
+      {
+        "find": "giraudı",
+        "replace": "giraudi",
+        "caseSensitive": false,
+        "description": "Corregge la I senza punto o speciale generata dall'OCR sul brand Giraudi"
+      },
+      {
+        "find": "\\bgirauda\\b",
+        "replace": "giraudi",
+        "caseSensitive": false,
+        "description": "Corregge la sbandata dell'OCR che scambia la I finale di Giraudi per una A"
+      },
+      {
+        "find": "cononeria",
+        "replace": "torroneria",
+        "caseSensitive": false,
+        "description": "Corregge la storpiatura OCR del termine torroneria"
+      },
+      {
+        "find": "extramero",
+        "replace": "extranero",
+        "caseSensitive": false,
+        "description": "Corregge la storpiatura OCR di extranero causata dal font dell'incarto"
+      },
+      {
+        "find": "body car\\b",
+        "replace": "body care",
+        "caseSensitive": false,
+        "description": "Corregge la troncatura OCR su Body Care"
+      },
+      {
+        "find": "\\bnodol\\b",
+        "replace": "no-dol",
+        "caseSensitive": false,
+        "description": "Normalizza il brand nodol nel formato standard con trattino"
+      },
+      {
+        "find": "qualitá",
+        "replace": "qualità",
+        "caseSensitive": false,
+        "description": "Corregge l'accento acuto su qualità generato dall'OCR"
+      },
+      {
+        "find": "rice farmaco",
+        "replace": "ricetta farmaco",
+        "caseSensitive": false,
+        "description": "Corregge la troncatura di ricetta medica sui farmaci"
+      },
+      {
+        "find": "([a-zA-Z]+)(\\d+)",
+        "replace": "$1 $2",
+        "description": "Separa qualsiasi stringa alfabetica attaccata a un numero (es. capsule60 -> capsule 60)"
+      },
+      {
+        "find": "\\b(tocnana|toonana|tognan|lognana|loqnana)\\b",
+        "replace": "tognana",
+        "caseSensitive": false,
+        "description": "Corregge storpiature OCR della radice Tognana (inclusa la confusione T/l iniziale)"
+      },
+      {
+        "find": "\\btognana\\s+porcell?[a-z]*\\b",
+        "replace": "tognana",
+        "caseSensitive": false,
+        "description": "Normalizza diciture estese come Tognana Porcellane sul timbro ceramico"
+      },
+      {
+        "find": "\\b(wmi\\s+tutriionati|tutriionati)\\b",
+        "replace": "valori nutrizionali",
+        "caseSensitive": false,
+        "description": "Corregge la storpiatura OCR di valori nutrizionali sotto Windows"
+      },
+      {
+        "find": "\\bgasi\\b",
+        "replace": "grassi",
+        "caseSensitive": false,
+        "description": "Corregge il refuso OCR di grassi"
+      },
+      {
+        "find": "tacch[''ʼ‘’]?n[o0]",
+        "replace": "tacchino",
+        "caseSensitive": false,
+        "description": "Corregge l'elisione e le varianti con apostrofo o zero nel termine tacchino"
+      },
+      {
+        "find": "preparpuhe",
+        "replace": "preparazione",
+        "caseSensitive": false,
+        "description": "Corregge la distorsione OCR su preparazione"
+      }
+    ]
+  }
+}

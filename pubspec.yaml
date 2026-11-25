@@ -1,0 +1,59 @@
+name: shared_core
+description: Nucleo agnostico per analisi prodotti (OCR, Barcode, Vision, DB)
+version: 1.0.0
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0'
+
+dependencies:
+  windows_ocr_plugin:
+    path: ./windows_ocr_plugin
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^9.2.2
+  google_generative_ai: ^0.4.0
+
+  # --- GESTIONE IMMAGINI & FILE ---
+  image_picker: ^1.0.7
+  path_provider: ^2.1.2
+  path: ^1.8.3
+
+  # --- SENSORI AGNOSTICI (MOBILE FIRST) ---
+  # Barcode scanning (ML Kit)
+  google_mlkit_barcode_scanning: ^0.12.0
+  # OCR (ML Kit per testo standard, veloce)
+  google_mlkit_text_recognition: ^0.13.0
+  # OCR Alternativo (Tesseract per testi difficili/vecchi come VHS)
+  flutter_tesseract_ocr: ^0.4.0
+
+  # --- COMUNICAZIONE & DATA ---
+  # Per chiamate a Gemini, OpenFoodFacts, Google Books, TMDB
+  http: ^1.1.0
+  # Gestione JSON complessi
+  json_annotation: ^4.8.1
+
+  # --- UTILITY ---
+  # Internazionalizzazione (come richiesto, messaggi pronti per multilingua)
+  intl: ^0.20.2
+  # Per gestire i log in modo pulito senza print sparsi
+  logger: ^2.0.2
+  windows_foundation: ^0.2.0
+  windows_media: ^0.2.0
+  windows_storage: ^0.2.0
+  windows_graphics: ^0.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Generatore di codice per JSON (opzionale ma consigliato per i payload)
+  build_runner: ^2.4.8
+  json_serializable: ^6.7.1
+
+flutter:
+  uses-material-design: true
+  # Se il core dovrà gestire asset comuni (es. icone placeholder)
+  assets:
+    - assets/
+    - assets/images/
+    - assets/data/
