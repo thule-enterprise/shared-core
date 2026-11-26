@@ -1,29 +1,29 @@
-# Thule Shared Core - Localizzazione e Correzione OCR
+# Thule Shared Core - Localization and OCR Correction
 
-Questo documento descrive la struttura, la sintassi e le linee guida per la gestione dei dizionari di normalizzazione e correzione ortografica all'interno di `thule-shared-core`.
-
----
-
-## 1. Scopo e Perimetro dei File JSON
-
-I file di dizionario presenti nella cartella `assets/data/` dello Shared Core hanno un obiettivo unico e mirato: **la correzione ortografica e la pulizia dei refusi tipici prodotti dai motori OCR** prima che il testo venga elaborato dai moduli successivi.
-
-* **Separazione delle Responsabilità:** Questi dizionari **non contengono** logiche di classificazione, categorie o trigger di dominio. Tali logiche appartengono esclusivamente ai repository delle singole applicazioni client.
+This document describes the structure, syntax, and guidelines for managing normalization and spell-checking dictionaries inside `thule-shared-core`.
 
 ---
 
-## 2. Architettura dei Dizionari (`assets/data/`)
+## 1. Purpose and Scope of JSON Files
 
-Il sistema adotta una struttura a due livelli:
+The dictionary files in the Shared Core's `assets/data/` folder have a single, focused goal: **spell-checking and cleaning up typical artifacts produced by OCR engines** before text is processed by downstream modules.
 
-* **`core.json` (Regole Universali):** Gestisce la normalizzazione trasversale indipendente dalla lingua (simboli speciali, unità di misura, formati numerici e caratteri ricorrenti).
-* **File di Lingua (`it.json`, `en.json`, ecc.):** Contengono le mappature specifiche per la singola lingua attraverso due sezioni principali:
-  1. `replacements`: Tabella di sostituzione diretta per stringhe statiche o errori noti.
-  2. `patterns`: Array di espressioni regolari (`regex`) per la pulizia avanzata di simboli, spaziature o pattern alfanumerici complessi.
+* **Separation of Responsibilities:** These dictionaries **do not contain** classification logic, categories, or domain triggers. Those belong exclusively to individual client application repositories.
 
 ---
 
-## 3. Esempio di Sintassi JSON
+## 2. Dictionary Architecture (`assets/data/`)
+
+The system uses a two-level structure:
+
+* **`core.json` (Universal Rules):** Handles language-independent cross-cutting normalization (special symbols, units of measurement, number formats, and recurring characters).
+* **Language Files (`it.json`, `en.json`, etc.):** Contain language-specific mappings across two main sections:
+  1. `replacements`: Direct substitution map for static strings or known errors.
+  2. `patterns`: Array of regular expressions (`regex`) for advanced cleanup of symbols, spacing, or complex alphanumeric patterns.
+
+---
+
+## 3. JSON Syntax Example
 
 ```json
 {
@@ -36,18 +36,18 @@ Il sistema adotta una struttura a due livelli:
       {
         "find": "[®™©·•]",
         "replace": "",
-        "description": "Rimozione globale di simboli di registro e trademark"
+        "description": "Global removal of registration and trademark symbols"
       }
     ]
   }
 }
+
 ```
 
 ---
 
-## 4. Linee Guida per i Contributi
+## 4. Contribution Guidelines
 
-1. **Crea il file:** Aggiungi il file di lingua nella directory `assets/data/` usando il codice ISO a due lettere.
-2. **Limita lo scope:** Inserisci esclusivamente correzioni mirate a refusi OCR accertati, evitando dizionari di termini generali o logiche di dominio.
-3. **Verifica:** Esegui i test locali per validare che le espressioni regolari non alterino stringhe corrette.
-
+1. **Create the file:** Add the language file in the `assets/data/` directory using the two-letter ISO code.
+2. **Keep scope narrow:** Include only targeted fixes for verified OCR artifacts, avoiding general word lists or domain logic.
+3. **Verify:** Run local tests to ensure regular expressions do not alter valid strings.

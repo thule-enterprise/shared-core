@@ -1,51 +1,34 @@
 # Thule Shared Core
 
-Il motore logico, euristico e di normalizzazione condiviso per la suite di applicazioni a marchio **Thule**.
+The shared logic, heuristic, and normalization engine for the **Thule** suite of applications.
 
-## 🚀 Panoramica
+## 🚀 Overview
 
-`thule-shared-core` è la libreria Flutter/Dart indipendente che incapsula tutta l'intelligenza di elaborazione, classificazione e interfaccia con i servizi esterni per i client della famiglia **Thule Scan**. Progettato con un'architettura modulare e disaccoppiata, lo Shared Core garantisce prestazioni elevate, resilienza e coerenza logica sulle piattaforme ufficialmente supportate e testate sul campo (**Android**, **Windows** e **Linux**).
+`thule-shared-core` is the standalone Flutter/Dart library that encapsulates processing, classification, and external service integration intelligence for the **Thule Scan** family of clients. Designed with a modular, decoupled architecture, the Shared Core delivers strong performance, resilience, and logical consistency across officially supported and field-tested platforms (**Android**, **Windows**, and **Linux**).
 
-## ⚙️ Architettura della Pipeline a Due Fasi
+## ⚙️ Two-Stage Pipeline Architecture
 
-Il core implementa una pipeline ibrida avanzata per ottimizzare la velocità di risposta e minimizzare i costi e la latenza delle chiamate cloud:
+The core implements a hybrid pipeline to optimize response speed while minimizing cloud call costs and latency:
 
-1. **Fase 1 (Motore Euristico e Normalizzazione Locale):**
-* Correzione ortografica e pulizia avanzata del testo estratto tramite dizionari JSON multilingua dedicati (`core.json`, `it.json`, `en.json`, `de.json`) per correggere gli errori tipici dei motori OCR.
+1. **Stage 1 (Heuristic Engine & Local Normalization):**
+   * Spell-checking and advanced cleanup of extracted text using dedicated multilingual JSON dictionaries (`core.json`, `it.json`, `en.json`, `de.json`) to fix common OCR engine errors.
+   * Base heuristic handling and structured text preparation for client applications.
 
+2. **Stage 2 (Vision Language Models - VLM & Fallback):**
+   * Abstract interfaces for querying multiple providers (Google Gemini, OpenRouter gateway for Claude, GPT, and more).
+   * Native failover handling and a **no-retry** strategy to prevent freezes or slowdowns during rate limits (e.g., 429 errors) or temporary overloads (e.g., 503 errors).
 
-* Gestione delle euristiche di base e preparazione del testo strutturato per le applicazioni client.
+## 🔌 OCR Handling, Spatial Reconstruction & Native Plugins
 
+The Shared Core abstracts OCR engines and text reconstruction to match platform capabilities:
 
-2. **Fase 2 (Vision Language Models - VLM & Fallback):**
-* Interfacce astratte per l'interrogazione di provider multipli (Google Gemini, gateway OpenRouter per Claude, GPT, ecc.).
+* **Spatial Reconstruction & Barcodes:** `spatial_processor.dart` and the services under `lib/services/ocr/` not only normalize text for heuristics, but also accurately detect and extract linear or 2D barcodes (e.g., EAN-13, UPC) on packaging, even on curved or creased labels. In client applications, the extracted barcode serves as a unique primary key to query external product databases (such as Open Food Facts) quickly and reliably.
+* **Mobile & Windows 11:** Integration with advanced SDKs (ML Kit on mobile and native WinRT APIs on Windows 11) for high-precision reading.
+* **Windows Desktop (Native C++ Plugin):** Includes the dedicated `windows_ocr_plugin` module written in C++ for native scanning on Windows.
+* **Optional Cloud OCR Provider (Azure OCR):** Built-in support for Azure OCR 3.2, configurable when cloud OCR is needed.
+* **Extensibility & Contributions:** The OCR plugin architecture is open and ready for future community extensions (such as integrating Apple's *Vision* framework for macOS), while remaining strictly scoped and tested by the maintainer on officially supported platforms.
 
-
-* Gestione nativa del failover e strategia **no-retry** per prevenire blocchi o rallentamenti in caso di rate-limit (es. errori 429) o sovraccarichi temporanei (es. errori 503).
-
-
-
-
-
-## 🔌 Gestione OCR, Ricostruzione Spaziale e Plugin Nativi
-
-Lo Shared Core astrae i motori OCR e la ricomposizione del testo per adattarsi alle capacità della piattaforma:
-
-* **Ricostruzione Spaziale e Codici a Barre:** Il modulo `spatial_processor.dart` e i servizi in `lib/services/ocr/` non si limitano a normalizzare il testo per le euristiche, ma individuano ed estraggono con precisione anche i codici a barre lineari o bidimensionali (es. EAN-13, UPC) presenti sulle confezioni, anche in condizioni difficili su etichette curve o piegate. Nelle applicazioni client, il codice a barre estratto funge da chiave primaria univoca per interrogare in modo rapido e sicuro i database di prodotti esterni (come Open Food Facts).
-
-
-* **Mobile & Windows 11:** Integrazione con SDK avanzati (ML Kit su mobile e API native WinRT su Windows 11) per letture ad alta precisione.
-
-
-* **Windows Desktop (Plugin C++ Nativo):** Include il modulo dedicato `windows_ocr_plugin` sviluppato in C++ per la scansione nativa su Windows.
-
-
-* **Provider OCR Cloud Opzionale (Azure OCR):** Supporto integrato per Azure OCR 3.2, configurabi
-
-
-* **Estensibilità e Contributi:** L'architettura dei plugin OCR è aperta e predisposta per future estensioni comunitarie (es. integrazione del framework *Vision* per macOS), pur rimanendo rigorosamente limitata e testata dal manutentore sulle piattaforme ufficiali supportate.
-
-## 📁 Struttura del Repository
+## 📁 Repository Structure
 
 ```text
 shared_core/
@@ -85,27 +68,28 @@ shared_core/
 
 ```
 
-## 🛠️ Integrazione nei Client (`pubspec.yaml`)
 
-Le applicazioni della suite (come *Thule Scan: Food*) possono includere lo Shared Core come dipendenza Git remota o tramite percorso locale in fase di sviluppo:
+## 🛠️ Client Integration (`pubspec.yaml`)
 
-**Tramite Git Repository:**
+Suite applications (such as *Thule Scan: Food*) can include the Shared Core as a remote Git dependency or via a local path during development:
+
+**Via Git Repository:**
 
 ```yaml
 dependencies:
   shared_core:
     git:
-      url: https://github.com/thule/shared-core.git
+      url: [https://github.com/thule-enterprise/shared-core.git](https://github.com/thule-enterprise/shared-core.git)
       ref: main
 
   windows_ocr_plugin:
     git:
-      url: https://github.com/thule/shared-core.git
+      url: [https://github.com/thule-enterprise/shared-core.git](https://github.com/thule-enterprise/shared-core.git)
       path: windows_ocr_plugin
 
 ```
 
-**In sviluppo locale (Workspace affiancato):**
+**In Local Development (Side-by-Side Workspace):**
 
 ```yaml
 dependencies:
@@ -117,18 +101,17 @@ dependencies:
 
 ```
 
-## 📄 Contributi e Correzione OCR
+## 📄 Contributions & OCR Correction
 
-Per le linee guida dettagliate sull'aggiunta di nuove lingue e sulla struttura dei file JSON in `assets/data/` dedicati alla correzione degli errori di lettura OCR, fare riferimento al file `LOCALIZATION.md`. Si ricorda che le logiche di trigger di dominio (es. alimentari, cosmetici, ecc.) risiedono invece nei repository specifici delle singole applicazioni client.
+For detailed guidelines on adding new languages and structuring JSON files in `assets/data/` for OCR reading error correction, refer to `LOCALIZATION.md`. Note that domain trigger logic (e.g., food, cosmetics, etc.) lives inside each individual client application repository.
 
+## 🛡️ Privacy, Telemetry & Data Handling
 
-## 🛡️ Privacy, Telemetria e Gestione dei Dati
+The **Thule** suite is designed around transparency, data sovereignty, and zero tracking:
 
-La suite **Thule** è progettata attorno ai principi di trasparenza, sovranità dei dati e assenza di tracciamento:
-
-* **Zero Telemetria Proprietaria:** **Thule Enterprise** non raccoglie, non riceve e non memorizza alcun dato relativo alle installazioni dell'applicazione, alla frequenza d'uso o ai contenuti delle analisi e delle scansioni effettuate dagli utenti.
-* **Elaborazione Locale Prioritaria:** L'analisi euristica, la correzione OCR e la ricerca tramite dizionari (Fase 1) avvengono interamente in locale sul dispositivo, senza alcuna trasmissione dati verso server proprietari.
-* **Servizi Cloud di Terze Parti:** Nei casi in cui l'utente scelga liberamente di configurare ed attivare funzionalità cloud (motore Azure OCR per la Fase 1 o provider VLM come Google Gemini e OpenRouter per la Fase 2), la trasmissione delle immagini o dei testi avviene direttamente tra il dispositivo dell'utente e l'endpoint del provider selezionato tramite le chiavi API dell'utente. Per la gestione, la conservazione e la tutela dei dati inviati a tali servizi, si fa riferimento esclusivo alle rispettive note legali e informative sulla privacy dei singoli operatori:
-  * [Informativa sulla Privacy di Google Cloud / Gemini](https://cloud.google.com/terms/cloud-privacy-notice)
-  * [Informativa sulla Privacy di Microsoft Azure](https://privacy.microsoft.com/privacy-statement)
-  * [Informativa sulla Privacy di OpenRouter](https://openrouter.ai/privacy)
+* **Zero Proprietary Telemetry:** **Thule Enterprise** does not collect, receive, or store any data regarding application installations, usage frequency, or the contents of user scans and analyses.
+* **Local-First Processing:** Heuristic analysis, OCR correction, and dictionary lookups (Stage 1) run locally on the device, with no data sent to proprietary servers.
+* **Third-Party Cloud Services:** Whenever a user freely chooses to configure and enable cloud features (the Azure OCR engine for Stage 1 or VLM providers such as Google Gemini and OpenRouter for Stage 2), images or text are sent directly between the user's device and the selected provider's endpoint using the user's own API keys. For data handling, retention, and protection of data sent to those services, refer exclusively to each provider's legal notices and privacy policies:
+* [Google Cloud / Gemini Privacy Notice](https://cloud.google.com/terms/cloud-privacy-notice)
+* [Microsoft Azure Privacy Statement](https://www.google.com/search?q=https://privacy.microsoft.com/privacy-statement)
+* [OpenRouter Privacy Policy](https://openrouter.ai/privacy)

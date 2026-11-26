@@ -1,15 +1,13 @@
 # windows_ocr_plugin
 
-A new Flutter plugin project.
+Flutter plugin for Windows providing native C++ Optical Character Recognition (OCR) integration, built and maintained as part of the `shared_core` workspace for Thule Enterprise applications.
 
-## Getting Started
+## Overview
 
-This project is a starting point for a Flutter
-[plug-in package](https://flutter.dev/to/develop-plugins),
-a specialized package that includes platform-specific implementation code for
-Android and/or iOS.
+- **Target platform:** Windows (native C++ plugin via CMake)
+- **Role:** Exposes native Windows OCR capabilities to Flutter/Dart alongside the shared OCR orchestration in `shared_core`.
+- **License:** GNU GPLv3
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Development
 
+Open the Windows/plugin project in Visual Studio or build via Flutter/CMake on Windows. Refer to the root `README.md` in `shared_core` for workspace setup and usage details.

@@ -1,5 +1,5 @@
 name: windows_ocr_plugin
-description: "A new Flutter plugin project."
+description: "Flutter code to use a C++ plugin to access Windows native OCR"
 version: 0.0.1
 homepage:
 
