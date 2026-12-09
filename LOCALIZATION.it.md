@@ -1,6 +1,6 @@
 # Thule Shared Core - Localizzazione e Correzione OCR
 
-Questo documento descrive la struttura, la sintassi e le linee guida per la gestione dei dizionari di normalizzazione e correzione ortografica all'interno di `thule-shared-core`.
+Questo documento descrive la struttura, la sintassi e le linee guida per la gestione dei dizionari di normalizzazione e correzione ortografica all'interno di `shared-core`.
 
 ---
 

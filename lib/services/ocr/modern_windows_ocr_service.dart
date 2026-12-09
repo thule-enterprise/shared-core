@@ -116,14 +116,7 @@ class ModernWindowsOCRService implements OCRService {
 
           // Unione esplicita e sicura con cicli for tradizionali (evita qualsiasi errore di parsing o spread operator)
 
-          var mergedWords = [...rawWords1, ...rawWords90];
-          for (var w in rawWords1) {
-            mergedWords.add(w);
-          }
-          for (var w in rawWords90) {
-            mergedWords.add(w);
-          }
-
+          final mergedWords = List.of(rawWords1)..addAll(rawWords90);
           return _finalizeResult(mergedData, mergedWords);
         }
 

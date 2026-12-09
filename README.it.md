@@ -95,12 +95,12 @@ Le applicazioni della suite (come *Thule Scan: Food*) possono includere lo Share
 dependencies:
   shared_core:
     git:
-      url: https://github.com/thule/shared-core.git
+      url: https://github.com/thule-enterprise/shared-core.git
       ref: main
 
   windows_ocr_plugin:
     git:
-      url: https://github.com/thule/shared-core.git
+      url: https://github.com/thule-enterprise/shared-core.git
       path: windows_ocr_plugin
 
 ```

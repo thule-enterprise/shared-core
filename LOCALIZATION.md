@@ -1,6 +1,6 @@
 # Thule Shared Core - Localization and OCR Correction
 
-This document describes the structure, syntax, and guidelines for managing normalization and spell-checking dictionaries inside `thule-shared-core`.
+This document describes the structure, syntax, and guidelines for managing normalization and spell-checking dictionaries inside `shared-core`.
 
 ---
 
